@@ -110,7 +110,7 @@ provider "aws" {
   region = "us-west-2"
 }
 ```
-This block tells terraform that for this specific invocation, we want to create the resources in AWS and in the datacenter, us-west-2 (California)
+This block tells terraform that for this specific invocation, we want to create the resources in AWS and in the datacenter, us-west-2 (Oregon)
 
 Next, we see a resource block:
 
