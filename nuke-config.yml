@@ -1,11 +1,13 @@
 regions:
-  - "global"
+  - "us-west-1"
 
-account-blocklist:  # This tells aws never to touch anything in the underneath account.
-  - "999999999999"   
+account-blocklist:
+  - "999999999999" # This tells aws never to touch anything in the underneath account. []
 
 accounts:
-  "123456789012":   # Replace this with your account id.
+  "937525203818":
+    aliases:
+    - "jayavyas07" # Replace this with your account id.
     filters:
       IAMUser:
         - "*"
