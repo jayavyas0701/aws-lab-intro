@@ -1,0 +1,122 @@
+
+Intell Cloud Knowledge Check
+
+
+1. What are the advantages of cloud computing to hosting your own data centers?
+
+Please find the below advantages of cloud computing over owning own data centers
+Infrastructure OwnershipCloud Computing  - Organization can use and access and store information without managing their own physical devices or IT infrastructure whereas Hosting Own Data Center - Organizations would own on premises server i.e. huge upfront capital for servers, networking, cooling, power, and ongoing maintenance.
+Scalability & FlexibilityCloud Computing Continously scales up and down based on requirement. Also Companies can choose between public, private, or hybrid cloud deployments, and select the service modeln, Infrastructure as a Service (IaaS), Platform as a Service (PaaS), or Software as a Service (SaaS)—based on their needed level of control, flexibility, and management whereasHosting Own Data Center - Scaling requires physically buying and installing new hardware. All higher-level services (like PaaS/SaaS) must be self-built and maintained, which is costly and slow.
+Maintenance & ManagementCloud Computing Provider will manage handles hardware failures, updates, patching, and monitoring whereasHosting Own Data Center User is responsible for upgrades, repairs, software updates, and staff to manage everything.
+Cost EfficiencyCloud Computing User has to pay only for what one uses  whereasWhen owning data centers User has to pay for servers, networking gear, cooling systems, and ongoing maintenance
+InnovationCloud Computing Cloud Providers continuously innovate offering advanced tools for AI/ML, analytics, global networking, and managed databases. whereasHosting Own Data CenterIn case of data centers one must buy GPUs, set up clusters, install frameworks, and hire experts and by the time they get ready cloud providers be already deploying models
+Consolidated VisibilityCloud Computing With cloud user gets consolidated visibility and centralized management of infrastructure and policies whereasHosting Own Data Center One has to install and configure multiple monitoring tools (Nagios, Zabbix, Splunk, etc.) and integrate them which gets quite expensive
+SecurityCloud Computing Providers incorporate security by design, multi-layered protections like encryption, identity and access management, and continuous monitoring. They also maintain certifications for industry compliance standards, relieving organizations of a lot of security and regulatory overhead whereasHosting Own Data Center User must design and maintain everything. firewalls, intrusion detection systems, access logs, security patches, compliance audits, and physical protection (badges, guards, surveillance). This is costly and requires dedicated staff.
+Built in disaster RecoveryCloud Computing Cloud providers deliver robust infrastructure with high availability and strong Service-Level Agreements (SLAs). If one server fails, another can seamlessly take over. Also they include built in disaster recovery whereasHosting Own Data Centeruser  need duplicate infrastructure (servers, storage, networking, even another physical building). That means paying for two (or more) sites, even if one sits idle most of the time.
+
+
+2. What's the best practice for handling access to cloud environments?
+ Please find best practices below
+
+* Centralize Identity and Using a single identity to manage user identity
+Organize projects under folders and organizations. These services act as centralized containers for users and groups, enabling one to manage authentication and group permissions in one place. This consistent structure helps simplify access control.
+
+* Using Single Identity domain
+Manage all users under single account domain to maintain consistency. However, maintaining separate cloud identity and google workspace for staging and production env.
+
+* Use a resource hierarchy
+Using a hierarchical folder structure with org node at the top and then folders and projects.
+
+*   Assign roles to groups, not individuals
+Instead of giving permissions directly to each user, best to put users into groups (like “Developers” or “Admins”).  Then assign IAM roles to those groups — this is easier to manage and reduces mistakes.
+
+* Use strong authentication and MFA
+Protect accounts with multi-factor authentication (MFA). This makes it harder for attackers to break in even if a password is leaked.
+
+*  Apply context-aware access controls
+Set rules that depend on factors like location, device security, or IP address. Example: only allow engineers to access production resources from trusted networks.
+
+* Regularly review and audit permissions
+Over time, people may change teams or projects. It’s important to audit who has access and remove unnecessary permissions.
+
+		 
+
+3. What is IaC?
+* Infrastructure as Code (IaC) is the process of provisioning and managing software application infrastructure using code instead of graphical user interfaces or command-line scripts.
+
+* Provisioning application infrastructure typically involves setting up and managing virtual machines, database connections, storage, and other infrastructure elements. Manually managing this infrastructure is time consuming and error prone, especially when managing applications at scale.
+
+* IaC lets one define the infrastructure with configuration files, which allow us to build, change, and manage our infrastructure in a safe and repeatable way. We can define resource configurations that we can version, reuse, and share. IaC lets one specify the desired state of our infrastructure. We can then deploy the same configuration multiple times to create reproducible development, test, and production environments.
+
+* IaC allows one to treat our infrastructure provisioning and configuration in the same manner as one handle application code. We can store our provisioning configuration logic in source control and we can take advantage of continuous integration and continuous deployment (CI/CD) pipelines.
+
+Tools like Terraform let us write that code in a clean, reusable, and version-controlled way. 
+HashiCorp Terraform is an IaC tool that let us define resources in cloud and onpremises in humanreadable configuration files that one can version, reuse, and share. We can then use a consistent workflow to provision and manage all of your infrastructure throughout its lifecycle.
+
+
+
+4. Name one advantage of IaC.
+
+We can define our infrastructure based on our requirements and reuse the same configuration to create multiple environments consistently.
+
+
+
+5. Briefly describe the purposes of the following "blocks" in terraform language:
+
+Terraform blocks:- The terraform block configures Terraform itself, including which providers to install, and which version of Terraform to use to provision your infrastructure. Using a consistent file structure makes maintaining the Terraform projects easier, so it’s recommended to maintain the block in a .tf file.
+
+Provider blocks:-  It is a plugin in Terraform that helps to manage API platform. Without it Terraform wouldn’t know where to create resources.
+
+Backend blocks:- A backend defines where and how Terraform stores its state file and how operations like plan and apply are executed.
+
+Resource Block:-  A resource block in Terraform describes one or more pieces of infrastructure you want to create, manage, or destroy.
+
+Data Block:- A data block lets one fetch or reference information from a provider without creating a new resource.
+
+Output Blocks:- Outputs are outputs from Terraform, value that we want to print after.
+
+Variable block:- Variables are parameterized input to the Terraform config that helps in avoiding hardcoded values.
+
+
+
+
+6. How will you ensure that you do not incur unintentional expenses? What will you do if you accidentally find yourself charged for cloud resources?
+
+Track the period of free tier:-  
+One should check the period of free tier. Incase has expired, the services may incur pay as you go.
+
+Review Active Resources:-
+It’s crucial to keep reviewing active services and consider to delete or stop them.
+
+Resources launched by other resources:-
+One should keep a check on resources launched by other AWS services which automatically creates underlying charges that may continue incurring charges even after we delete them.
+
+Check resources in disabled region:-
+It’s important to check resources that may be running in any disabled region. Enable the region and then terminate the resource to avoid extra charges.
+
+If I accidently get charged
+AWS Billing & Cost Management tools:-
+One should identify the resources generating charges using Bills page under Cost Explorer and terminate/delete if needed.
+
+AWS Support:-
+If the charge isn’t align with any other resources, one should contact AWS support.
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+
+
+
+
+
